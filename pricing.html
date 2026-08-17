@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bảng giá - Vựa</title>
+    
+    <!-- Link file CSS đã build từ Tailwind -->
+    <link rel="stylesheet" href="./dist/output.css" />
+    <!-- CDN dự phòng để hỗ trợ Tailwind v4 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-surface text-ink antialiased flex flex-col min-h-screen">
+    <!-- Header / Navbar -->
+    <header class="border-b border-line bg-surface sticky top-0 z-50">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <a href="index.html" class="font-display text-xl font-bold text-brand-600 dark:text-brand-300">Vựa</a>
+        <nav class="hidden space-x-6 sm:flex">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="pricing.html" class="nav-link text-brand-600 font-semibold dark:text-brand-300">Bảng giá</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="grow">
+      <section class="section">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="eyebrow">Minh bạch & Linh hoạt</p>
+          <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Bảng giá dịch vụ</h1>
+          <p class="mt-4 text-muted">Chọn gói giải pháp phù hợp với quy mô vựa nông sản của bạn.</p>
+        </div>
+
+        <!-- Bảng so sánh có cuộn ngang trên mobile -->
+        <div class="mt-10">
+          <p class="mb-2 text-xs text-muted sm:hidden text-right">👈 Vuốt ngang để xem hết bảng 👉</p>
+          <div class="overflow-x-auto card p-0">
+            <table class="w-full min-w-[600px] text-left text-sm">
+              <thead class="bg-surface-alt border-b border-line font-display text-ink font-semibold">
+                <tr>
+                  <th class="p-4">Tính năng</th>
+                  <th class="p-4">Cơ bản</th>
+                  <th class="p-4 text-brand-600 dark:text-brand-300">Chuyên nghiệp</th>
+                  <th class="p-4">Cao cấp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr>
+                  <td class="p-4 font-medium">Quản lý phiếu cân</td>
+                  <td class="p-4 text-muted">Tối đa 100/tháng</td>
+                  <td class="p-4 font-semibold text-ink">Không giới hạn</td>
+                  <td class="p-4 font-semibold text-ink">Không giới hạn</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium">Báo cáo doanh thu</td>
+                  <td class="p-4 text-muted">Cơ bản</td>
+                  <td class="p-4 text-ink">Nâng cao</td>
+                  <td class="p-4 text-ink">Tùy chỉnh theo yêu cầu</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium">Hỗ trợ kỹ thuật</td>
+                  <td class="p-4 text-muted">Giờ hành chính</td>
+                  <td class="p-4 text-ink">24/7</td>
+                  <td class="p-4 text-ink">Hỗ trợ trực tiếp tại vựa</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-line py-6 text-center text-sm text-muted">
+      <p>© 2026 Vựa — Môn Thực hành Thiết kế Web</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vựa - Nền tảng quản lý vựa nông sản</title>
+    
+    <!-- Script Inline chống nháy trắng (FOUC) khi bật Dark Mode -->
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && systemDark)) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./dist/output.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Cấu hình Tailwind CDN màu brand để giao diện hiển thị đúng chuẩn
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0fdf4', 100: '#dcfce7', 300: '#86efac',
+                400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-100 flex flex-col min-h-screen relative">
+
+    <!-- Sentinel cho nav.js theo dõi cuộn trang Header -->
+    <div id="nav-sentinel" class="absolute top-0 left-0 h-1 w-full pointer-events-none opacity-0"></div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md transition-shadow duration-200 dark:border-slate-800 dark:bg-slate-900/80">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        
+        <!-- Logo -->
+        <a href="#hero" class="text-2xl font-bold tracking-tight text-brand-600 dark:text-brand-400">
+          Vựa<span class="text-slate-900 dark:text-white">.vn</span>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden lg:flex lg:items-center lg:gap-x-8">
+          <a href="#tinh-nang" class="text-sm font-medium transition hover:text-brand-600 dark:hover:text-brand-400">Tính năng</a>
+          <a href="#cach-hoat-dong" class="text-sm font-medium transition hover:text-brand-600 dark:hover:text-brand-400">Cách hoạt động</a>
+          <a href="#pricing" class="text-sm font-medium transition hover:text-brand-600 dark:hover:text-brand-400">Bảng giá</a>
+          <a href="#faq" class="text-sm font-medium transition hover:text-brand-600 dark:hover:text-brand-400">FAQ</a>
+          <a href="#lien-he" class="text-sm font-medium transition hover:text-brand-600 dark:hover:text-brand-400">Liên hệ</a>
+        </nav>
+
+        <!-- Action Buttons & Dark Mode Toggle -->
+        <div class="flex items-center gap-x-4">
+          <!-- Dark Mode Toggle Button (được điều khiển bởi theme.js) -->
+          <button id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng/tối" aria-pressed="false" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-400 dark:hover:bg-slate-800">
+            <!-- Sun Icon -->
+            <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon -->
+            <svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <a href="#lien-he" class="hidden rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 sm:inline-block">
+            Dùng thử miễn phí
+          </a>
+
+          <!-- Mobile Hamburger Button (được điều khiển bởi nav.js) -->
+          <button id="nav-toggle" type="button" class="grid p-2 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white lg:hidden" aria-expanded="false" aria-label="Mở menu">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div id="nav-mobile" class="hidden border-b border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-900 lg:hidden">
+        <div class="flex flex-col gap-y-3">
+          <a href="#tinh-nang" class="text-base font-medium text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400">Tính năng</a>
+          <a href="#cach-hoat-dong" class="text-base font-medium text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400">Cách hoạt động</a>
+          <a href="#pricing" class="text-base font-medium text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400">Bảng giá</a>
+          <a href="#faq" class="text-base font-medium text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400">FAQ</a>
+          <a href="#lien-he" class="text-base font-medium text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400">Liên hệ</a>
+          <a href="#lien-he" class="mt-2 text-center rounded-lg bg-brand-600 px-4 py-2 text-base font-semibold text-white hover:bg-brand-500">
+            Dùng thử miễn phí
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="grow">
+      <!-- HERO SECTION -->
+      <section id="hero" class="relative overflow-hidden py-12 sm:py-20 lg:py-28" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            <div>
+              <span class="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-600/20 dark:bg-brand-900/30 dark:text-brand-300">
+                Giải pháp số 1 cho Vựa nông sản
+              </span>
+              <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
+                Quản lý vựa nông sản đơn giản & chính xác
+              </h1>
+              <p class="mt-4 text-base text-slate-600 dark:text-slate-300 sm:text-lg">
+                Tự động hóa quy trình thu mua, phân loại, tính tiền và quản lý công nợ cho thương lái & chủ vựa chỉ trên một nền tảng duy nhất.
+              </p>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#lien-he" class="inline-flex justify-center rounded-lg bg-brand-600 px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-brand-500">
+                  Bắt đầu ngay
+                </a>
+                <a href="#cach-hoat-dong" class="inline-flex justify-center rounded-lg border border-slate-300 px-6 py-3 text-base font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+                  Xem hướng dẫn
+                </a>
+              </div>
+            </div>
+
+            <!-- MÔ PHỎNG GIAO DIỆN PHẦN MỀM VỰA -->
+            <div class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-800/90">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-700">
+                <div class="flex items-center gap-2">
+                  <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                  <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
+                  <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                  <span class="ml-2 text-xs font-medium text-slate-400">Phần mềm Vựa - Toa Cân #1024</span>
+                </div>
+                <span class="rounded bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">Đang cân...</span>
+              </div>
+              <div class="mt-4 space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-slate-50 p-3 dark:bg-slate-900/50">
+                    <p class="text-xs text-slate-500">Mặt hàng</p>
+                    <p class="font-bold text-slate-800 dark:text-slate-100">Sầu riêng Ri6 (Loại 1)</p>
+                  </div>
+                  <div class="rounded-lg bg-slate-50 p-3 dark:bg-slate-900/50">
+                    <p class="text-xs text-slate-500">Tổng trọng lượng</p>
+                    <p class="font-bold text-brand-600 dark:text-brand-400">1,250 kg</p>
+                  </div>
+                </div>
+                <div class="rounded-lg border border-slate-100 p-3 dark:border-slate-700">
+                  <div class="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Đơn giá: 85.000đ/kg</span>
+                    <span>Trừ bao bì: 12kg</span>
+                  </div>
+                  <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
+                    <span class="text-sm font-semibold">Thành tiền:</span>
+                    <span class="text-lg font-extrabold text-brand-600 dark:text-brand-400">105.230.000 ₫</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SỐ LIỆU NỔI BẬT -->
+      <section class="border-y border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:divide-x sm:divide-slate-200 sm:dark:divide-slate-800 text-center">
+            <div class="p-4">
+              <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">500+</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Vựa tin dùng</p>
+            </div>
+            <div class="p-4">
+              <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">99.9%</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Chính xác số liệu</p>
+            </div>
+            <div class="p-4">
+              <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">2 Giờ/ngày</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Tiết kiệm thời gian</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TÍNH NĂNG -->
+      <section id="tinh-nang" class="py-16 sm:py-24" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Tính năng vượt trội</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Thiết kế tối ưu riêng cho đặc thù kinh doanh nông sản Việt Nam</p>
+          </div>
+          <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800">
+              <div class="h-10 w-10 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">1</div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Cân & Trừ bao bì tự động</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Kết nối trực tiếp cân điện tử, tự động trừ trọng lượng rác/bao bì chuẩn xác.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800">
+              <div class="h-10 w-10 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">2</div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Phân loại hàng nhiều giá</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Hỗ trợ phân chia loại 1, loại 2, hàng dạt... nhanh chóng ngay tại toa cân.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800">
+              <div class="h-10 w-10 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">3</div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Quản lý Công nợ chi tiết</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Theo dõi nợ gối đầu của nhà vườn và nhà xe rõ ràng, tránh thất thoát.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CÁCH HOẠT ĐỘNG -->
+      <section id="cach-hoat-dong" class="bg-slate-100 py-16 dark:bg-slate-800/50 sm:py-24" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Cách thức hoạt động</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">3 bước đơn giản để số hóa vựa hàng của bạn</p>
+          </div>
+          <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
+            <div class="text-center">
+              <span class="inline-block rounded-full bg-brand-600 px-4 py-2 text-lg font-bold text-white">01</span>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Cân hàng & Nhập loại</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Đặt nông sản lên cân, hệ thống tự lấy số ký và phân loại.</p>
+            </div>
+            <div class="text-center">
+              <span class="inline-block rounded-full bg-brand-600 px-4 py-2 text-lg font-bold text-white">02</span>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">In toa thanh toán</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Tự động tính tiền theo giá cài sẵn và in phiếu gửi nông dân.</p>
+            </div>
+            <div class="text-center">
+              <span class="inline-block rounded-full bg-brand-600 px-4 py-2 text-lg font-bold text-white">03</span>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Xem báo cáo ngay</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Tổng hợp doanh thu, tồn kho và công nợ realtime trên điện thoại.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BẢNG GIÁ (được nâng cấp hiệu ứng Switch mượt mà) -->
+      <section id="pricing" class="py-16 sm:py-24" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Gói dịch vụ linh hoạt</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Lựa chọn gói phù hợp với quy mô vựa của bạn</p>
+            
+            <!-- Switch công tắc giá Tháng/Năm -->
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <span id="label-monthly" class="text-sm font-semibold transition-colors duration-200 text-brand-600 dark:text-brand-400">Theo tháng</span>
+              
+              <!-- Toggle Button -->
+              <button type="button" id="pricing-toggle" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-slate-700 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <span id="pricing-toggle-dot" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+              </button>
+              
+              <span id="label-yearly" class="text-sm font-semibold transition-colors duration-200 text-slate-500">Theo năm <span class="text-brand-600 dark:text-brand-400 font-bold">(Tiết kiệm 20%)</span></span>
+            </div>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 max-w-5xl mx-auto">
+            <!-- Gói Cơ Bản -->
+            <div class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-800 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold">Gói Cơ Bản</h3>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <p class="price-text text-3xl font-extrabold text-brand-600 dark:text-brand-400 transition-all duration-300" data-monthly="300000" data-yearly="2880000">300.000 ₫</p>
+                  <span class="billing-cycle text-sm font-medium text-slate-500 dark:text-slate-400">/ tháng</span>
+                </div>
+                <p class="billing-note text-[12px] text-slate-400 mt-1 min-h-[18px]">Thanh toán theo từng tháng</p>
+                <p class="text-xs text-slate-500 mt-2">Phù hợp vựa nhỏ mới bắt đầu</p>
+              </div>
+              <a href="#lien-he" class="mt-6 block text-center rounded-lg border border-slate-300 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700">Đăng ký</a>
+            </div>
+          
+            <!-- Gói Chuyên Nghiệp -->
+            <div class="rounded-xl border-2 border-brand-600 bg-white p-6 dark:bg-slate-800 flex flex-col justify-between shadow-lg relative">
+              <span class="absolute -top-3 right-4 rounded-full bg-brand-600 px-3 py-0.5 text-xs font-semibold text-white">Phổ biến</span>
+              <div>
+                <h3 class="text-lg font-bold">Gói Chuyên Nghiệp</h3>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <p class="price-text text-3xl font-extrabold text-brand-600 dark:text-brand-400 transition-all duration-300" data-monthly="600000" data-yearly="5760000">600.000 ₫</p>
+                  <span class="billing-cycle text-sm font-medium text-slate-500 dark:text-slate-400">/ tháng</span>
+                </div>
+                <p class="billing-note text-[12px] text-slate-400 mt-1 min-h-[18px]">Thanh toán theo từng tháng</p>
+                <p class="text-xs text-slate-500 mt-2">Không giới hạn số lượt cân</p>
+              </div>
+              <a href="#lien-he" class="mt-6 block text-center rounded-lg bg-brand-600 py-2 text-sm font-semibold text-white hover:bg-brand-500">Đăng ký ngay</a>
+            </div>
+          
+            <!-- Gói Cao Cấp -->
+            <div class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-800 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold">Gói Cao Cấp</h3>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <p class="price-text text-3xl font-extrabold text-brand-600 dark:text-brand-400 transition-all duration-300" data-monthly="1200000" data-yearly="11520000">1.200.000 ₫</p>
+                  <span class="billing-cycle text-sm font-medium text-slate-500 dark:text-slate-400">/ tháng</span>
+                </div>
+                <p class="billing-note text-[12px] text-slate-400 mt-1 min-h-[18px]">Thanh toán theo từng tháng</p>
+                <p class="text-xs text-slate-500 mt-2">Hỗ trợ kỹ thuật 24/7 tại vựa</p>
+              </div>
+              <a href="#lien-he" class="mt-6 block text-center rounded-lg border border-slate-300 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700">Liên hệ tư vấn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDER CẢM NHẬN KHÁCH HÀNG -->
+      <section id="slider" class="py-16 bg-slate-100 dark:bg-slate-800/40 my-12 overflow-hidden relative" data-reveal>
+        <div class="mx-auto max-w-4xl px-4 text-center">
+          <h2 class="text-2xl font-bold mb-8">Chủ vựa nói gì về Vựa.vn</h2>
+          
+          <div class="overflow-hidden w-full">
+            <div data-slider-track class="flex transition-transform duration-500 ease-in-out">
+              <!-- Slide 1 -->
+              <div data-slider-slide class="w-full shrink-0 px-4">
+                <blockquote class="text-lg italic text-slate-600 dark:text-slate-300">"Từ ngày dùng Vựa.vn, việc tính toa cân dạt và trừ bao bì cho bà con nông dân nhanh gấp 3 lần, không lo nhầm lẫn nữa."</blockquote>
+                <p class="mt-4 font-bold text-slate-900 dark:text-white">— Anh Năm, Chủ Vựa Sầu Riêng Tiền Giang</p>
+              </div>
+              <!-- Slide 2 -->
+              <div data-slider-slide class="w-full shrink-0 px-4">
+                <blockquote class="text-lg italic text-slate-600 dark:text-slate-300">"Công nợ nhà vườn rõ ràng minh bạch. Cuối ngày chốt sổ chỉ tốn đúng 5 phút kiểm tra ngay trên điện thoại."</blockquote>
+                <p class="mt-4 font-bold text-slate-900 dark:text-white">— Chị Chín, Thương Lái Thanh Long Long An</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dots chấm tròn chuyển slide -->
+          <div data-slider-dots class="mt-6 flex justify-center gap-2"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-16 sm:py-24" data-reveal>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Câu hỏi thường gặp</h2>
+              <p class="mt-3 text-slate-600 dark:text-slate-400">Giải đáp thắc mắc phổ biến về việc cài đặt và áp dụng phần mềm tại vựa.</p>
+            </div>
+            
+            <!-- Accordion FAQ Container -->
+            <div class="space-y-4 lg:col-span-7">
+              <!-- Item 1 -->
+              <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-800">
+                <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-ans-1" class="flex w-full items-center justify-between font-semibold text-left text-slate-900 dark:text-white">
+                  <span>Phần mềm có hoạt động khi mất mạng không?</span>
+                  <svg class="h-5 w-5 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="faq-ans-1" class="hidden mt-3 text-sm text-slate-600 dark:text-slate-300">
+                  Có, dữ liệu cân hàng vẫn được lưu cục bộ và sẽ tự động đồng bộ lên hệ thống ngay khi thiết bị có kết nối trở lại.
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-800">
+                <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-ans-2" class="flex w-full items-center justify-between font-semibold text-left text-slate-900 dark:text-white">
+                  <span>Tôi có thể dùng trên máy tính bảng hoặc điện thoại không?</span>
+                  <svg class="h-5 w-5 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="faq-ans-2" class="hidden mt-3 text-sm text-slate-600 dark:text-slate-300">
+                  Vựa tương thích hoàn hảo trên iPad, máy tính bảng Android, iPhone và mọi dòng laptop.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM LIÊN HỆ TƯ VẤN TRỰC TIẾP -->
+      <section id="lien-he" class="bg-slate-100 py-16 dark:bg-slate-800/40 sm:py-24" data-reveal>
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Liên hệ tư vấn & Dùng thử</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Đăng ký ngay để nhận 14 ngày trải nghiệm trọn bộ tính năng miễn phí.</p>
+          </div>
+
+          <form class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800 sm:p-8 space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Họ và tên</label>
+              <input type="text" placeholder="Nguyễn Văn A" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white" required />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Số điện thoại</label>
+              <input type="tel" placeholder="0901234567" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white" required />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Quy mô vựa nông sản</label>
+              <select class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                <option>Nhỏ (Dưới 5 tấn/ngày)</option>
+                <option>Vừa (5 - 20 tấn/ngày)</option>
+                <option>Lớn (Trên 20 tấn/ngày)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nội dung cần tư vấn</label>
+              <textarea rows="3" placeholder="Nhập yêu cầu thêm (nếu có)..." class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"></textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-lg bg-brand-600 px-4 py-3 font-semibold text-white shadow hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              Gửi yêu cầu đăng ký
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto max-w-7xl px-4 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p>&copy; 2026 Vựa.vn - Nền tảng quản lý vựa nông sản hàng đầu.</p>
+      </div>
+    </footer>
+
+    <!-- Nút Lên Đầu Trang -->
+    <button id="to-top" type="button" aria-label="Lên đầu trang" class="hidden fixed bottom-6 right-6 z-40 p-3 bg-brand-600 text-white rounded-full shadow-lg hover:bg-brand-500 transition-all cursor-pointer">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      </svg>
+    </button>
+
+    <!-- NẠP JS MODULE DUY NHẤT VÀO CUỐI BODY -->
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

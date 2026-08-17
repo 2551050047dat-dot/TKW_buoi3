@@ -1,0 +1,160 @@
+/* ============================================================
+   src/input.css  —  HOÀN THIỆN BUỔI 3
+   ============================================================ */
+
+   @import "tailwindcss";
+
+   /* Dark mode theo class trên thẻ <html> */
+   @custom-variant dark (&:where(.dark, .dark *));
+   
+   /* ============================================================
+      DESIGN TOKEN
+      ============================================================ */
+   @theme {
+     /* Màu thương hiệu: xanh lá đậm */
+     --color-brand-50:  #eef7f3;
+     --color-brand-100: #d6ebe3;
+     --color-brand-300: #81cfba; /* TODO: Sắc sáng dùng cho chữ trên nền tối */
+     --color-brand-500: #1f8a6d;
+     --color-brand-600: #14705a;
+     --color-brand-700: #0f5a49;
+     --color-brand-900: #0a3b31;
+   
+     /* Màu nhấn: vàng sáp */
+     --color-accent-300: #f7d27a;
+     --color-accent-400: #f0b429;
+     --color-accent-500: #d99a15;
+   
+     /* Cặp màu báo lỗi Form */
+     --color-danger:        #dc2626; /* TODO: Đỏ chuẩn cho nền sáng */
+     --color-danger-invert: #fca5a5; /* TODO: Đỏ nhạt nổi bật trên nền tối */
+   
+     /* Chữ và nền trung tính */
+     --color-ink:              #12211d;
+     --color-ink-invert:       #eaf2ee;
+     --color-muted:            #5c6f69;
+     --color-muted-invert:     #93a8a1;
+     --color-line:             #dfe6e2;
+     --color-line-invert:      #24403a;
+     --color-surface:          #ffffff;
+     --color-surface-alt:      #f5f8f6;
+     --color-surface-dark:     #0e1c19;
+     --color-surface-dark-alt:#14312b;
+   
+     /* Phông chữ */
+     --font-display: "Be Vietnam Pro", system-ui, sans-serif;
+     --font-body:    "Inter", system-ui, sans-serif;
+   
+     /* Bo góc */
+     --radius-card: 0.875rem;
+     --radius-pill: 999px;
+   }
+   
+   /* ============================================================
+      DARK MODE Ở TẦNG TOKEN
+      Đảo giá trị các token trung tính khi thẻ <html> có class .dark
+      ============================================================ */
+   .dark {
+     --color-ink:         var(--color-ink-invert);
+     --color-muted:       var(--color-muted-invert);
+     --color-line:        var(--color-line-invert);
+     --color-surface:     var(--color-surface-dark);
+     --color-surface-alt: var(--color-surface-dark-alt);
+     --color-danger:      var(--color-danger-invert);
+   }
+   
+   /* ============================================================
+      LỚP NỀN
+      ============================================================ */
+   @layer base {
+     html {
+       scroll-behavior: smooth;
+       scroll-padding-top: 5rem;
+     }
+   
+     body {
+       @apply bg-surface text-ink font-body antialiased;
+     }
+   
+     h1, h2, h3 {
+       @apply font-display tracking-tight;
+     }
+   
+     :focus-visible {
+       @apply outline-2 outline-offset-2 outline-brand-600 dark:outline-brand-300;
+     }
+   }
+   
+   /* ============================================================
+      COMPONENT
+      ============================================================ */
+   @layer components {
+   
+     /* 1. Container chuẩn Mobile-first */
+     .section {
+       @apply mx-auto w-full max-w-6xl px-5 py-12 lg:py-28;
+     }
+   
+     /* 2. Dòng chữ nhỏ in hoa */
+     .eyebrow {
+       @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300;
+     }
+   
+     /* 3. Nút bấm */
+     .btn {
+       @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5
+              text-sm font-semibold transition-colors duration-150
+              disabled:cursor-not-allowed disabled:opacity-50;
+     }
+     .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600; }
+     .btn-ghost   { @apply border border-line text-ink hover:bg-surface-alt; }
+     .btn-lg      { @apply px-7 py-3.5 text-base; }
+   
+     /* 4. Thẻ Card */
+     .card {
+       @apply rounded-card border border-line bg-surface p-6 transition-colors;
+     }
+   
+     /* 5. Nhãn Badge */
+     .badge {
+       @apply inline-flex items-center gap-1.5 rounded-pill bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-brand-900/40 dark:text-brand-300;
+     }
+   
+     /* 6. Phiếu xé răng cưa */
+     .ticket {
+       @apply relative rounded-card border border-line bg-surface p-6 shadow-xl;
+     }
+     .ticket::after {
+       content: "";
+       @apply absolute inset-x-0 -bottom-2 h-4;
+       background-image: radial-gradient(
+         circle at 6px 0, transparent 6px, var(--color-surface) 6px
+       );
+       background-size: 12px 12px;
+       background-repeat: repeat-x;
+     }
+   
+     /* 7. Icon Tick (dùng trong bảng giá) */
+     .tick {
+       @apply h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300;
+     }
+   
+     /* 8. Link điều hướng Nav */
+     .nav-link {
+       @apply text-sm font-medium text-muted transition-colors hover:text-ink;
+     }
+   
+     /* 9, 10, 11. Các component cho Form (trang contact.html) */
+     .form-label {
+       @apply block text-sm font-semibold text-ink mb-1.5;
+     }
+   
+     .form-input {
+       @apply w-full rounded-card border border-line bg-surface px-4 py-2.5 text-sm text-ink 
+              placeholder:text-muted focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600;
+     }
+   
+     .form-error {
+       @apply mt-1 text-xs font-medium text-danger;
+     }
+   }

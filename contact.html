@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Bảng giá - Vựa</title>
+        
+        <!-- Đường dẫn file CSS đã build từ Tailwind -->
+        <link rel="stylesheet" href="./dist/output.css" />
+        
+        <!-- Hoặc thêm dòng CDN này để lên màu ngay lập tức mà không sợ sai đường dẫn -->
+        <script src="https://cdn.tailwindcss.com"></script>
+      </head>
+<body class="bg-surface text-main antialiased">
+  <!-- Header / Navbar -->
+  <header class="border-b border-subtle bg-surface">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="text-xl font-bold text-brand-600">Vựa</a>
+      <nav class="hidden space-x-6 sm:flex">
+        <a href="index.html" class="hover:text-brand-600">Trang chủ</a>
+        <a href="pricing.html" class="hover:text-brand-600">Bảng giá</a>
+        <a href="contact.html" class="font-semibold text-brand-600">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-3xl font-extrabold sm:text-4xl">Liên hệ tư vấn</h1>
+      <p class="mt-4 text-subtle">Điền thông tin bên dưới để nhận tư vấn giải pháp cho vựa của bạn.</p>
+    </div>
+
+    <!-- Form đủ 6 trường nhập + label for trùng id theo đúng yêu cầu -->
+    <form class="mt-8 space-y-6 rounded-xl border border-subtle p-6 shadow-sm sm:p-8">
+      <!-- Trường 1: Họ và tên -->
+      <div>
+        <label for="fullname" class="block text-sm font-medium">Họ và tên</label>
+        <input type="text" id="fullname" name="fullname" required class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600">
+      </div>
+
+      <!-- Trường 2: Số điện thoại -->
+      <div>
+        <label for="phone" class="block text-sm font-medium">Số điện thoại</label>
+        <input type="tel" id="phone" name="phone" required class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600">
+      </div>
+
+      <!-- Trường 3: Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium">Email</label>
+        <input type="email" id="email" name="email" required class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600">
+      </div>
+
+      <!-- Trường 4: Quy mô vựa -->
+      <div>
+        <label for="scale" class="block text-sm font-medium">Quy mô vựa nông sản</label>
+        <select id="scale" name="scale" class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600">
+          <option value="small">Nhỏ (Dưới 5 tấn/ngày)</option>
+          <option value="medium">Vừa (5 - 20 tấn/ngày)</option>
+          <option value="large">Lớn (Trên 20 tấn/ngày)</option>
+        </select>
+      </div>
+
+      <!-- Trường 5: Loại nông sản chính -->
+      <div>
+        <label for="product_type" class="block text-sm font-medium">Nông sản kinh doanh chính</label>
+        <input type="text" id="product_type" name="product_type" placeholder="Ví dụ: Trái cây, Lúa gạo, Rau củ..." class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600">
+      </div>
+
+      <!-- Trường 6: Lời nhắn -->
+      <div>
+        <label for="message" class="block text-sm font-medium">Nội dung cần tư vấn</label>
+        <textarea id="message" name="message" rows="4" class="mt-1 w-full rounded-md border border-subtle p-2 focus:ring-2 focus:ring-brand-600"></textarea>
+      </div>
+
+      <button type="submit" class="w-full rounded-md bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 transition">
+        Gửi yêu cầu
+      </button>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-subtle py-6 text-center text-sm text-subtle">
+    <p>© 2026 Vựa — Môn Thực hành Thiết kế Web</p>
+  </footer>
+</body>
+</html>
