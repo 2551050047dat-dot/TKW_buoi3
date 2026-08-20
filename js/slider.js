@@ -15,7 +15,8 @@ export function initSlider() {
       slides.forEach((_, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.className = "h-3 w-3 rounded-full transition-all bg-line aria-selected:bg-brand-600 aria-selected:w-6";
+        // Đã cập nhật class màu hỗ trợ Dark mode & Thương hiệu mới
+        dot.className = "h-3 w-3 rounded-full transition-all bg-slate-300 dark:bg-slate-700 aria-selected:bg-brand-600 dark:aria-selected:bg-brand-400 aria-selected:w-6";
         dot.setAttribute("aria-label", `Slide ${i + 1}`);
         dot.addEventListener("click", () => go(i));
         dotsContainer.appendChild(dot);
@@ -43,4 +44,4 @@ export function initSlider() {
   
     go(0);
     start();
-  }
+}

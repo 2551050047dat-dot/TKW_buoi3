@@ -1,5 +1,5 @@
 /* ============================================================
-   src/input.css  —  HOÀN THIỆN BUỔI 3
+   src/input.css  —  MÀU ĐEN VỚI XANH ĐẬM
    ============================================================ */
 
    @import "tailwindcss";
@@ -8,38 +8,38 @@
    @custom-variant dark (&:where(.dark, .dark *));
    
    /* ============================================================
-      DESIGN TOKEN
+      DESIGN TOKEN (BLACK & DEEP GREEN THEME)
       ============================================================ */
    @theme {
-     /* Màu thương hiệu: xanh lá đậm */
-     --color-brand-50:  #eef7f3;
-     --color-brand-100: #d6ebe3;
-     --color-brand-300: #81cfba; /* TODO: Sắc sáng dùng cho chữ trên nền tối */
-     --color-brand-500: #1f8a6d;
-     --color-brand-600: #14705a;
-     --color-brand-700: #0f5a49;
-     --color-brand-900: #0a3b31;
+     /* Màu thương hiệu: Đen tuyền kết hợp Xanh lá cực đậm */
+     --color-brand-50:  #f4f5f5;
+     --color-brand-100: #e2e5e4;
+     --color-brand-300: #34d399; /* Xanh lá sáng dùng làm điểm nhấn ở Dark Mode */
+     --color-brand-500: #0f382c;
+     --color-brand-600: #09261e; /* Xanh lá siêu đậm gần như đen cho nút Primary */
+     --color-brand-700: #041410;
+     --color-brand-900: #000000; /* Đen tuyền */
    
-     /* Màu nhấn: vàng sáp */
+     /* Màu nhấn: Vàng hổ phách */
      --color-accent-300: #f7d27a;
      --color-accent-400: #f0b429;
      --color-accent-500: #d99a15;
    
      /* Cặp màu báo lỗi Form */
-     --color-danger:        #dc2626; /* TODO: Đỏ chuẩn cho nền sáng */
-     --color-danger-invert: #fca5a5; /* TODO: Đỏ nhạt nổi bật trên nền tối */
+     --color-danger:        #dc2626;
+     --color-danger-invert: #fca5a5;
    
-     /* Chữ và nền trung tính */
-     --color-ink:              #12211d;
-     --color-ink-invert:       #eaf2ee;
-     --color-muted:            #5c6f69;
-     --color-muted-invert:     #93a8a1;
-     --color-line:             #dfe6e2;
-     --color-line-invert:      #24403a;
+     /* Chữ và nền trung tính (Đen / Xám Đậm) */
+     --color-ink:              #0a0d0c; /* Chữ đen đậm */
+     --color-ink-invert:       #f0f4f2;
+     --color-muted:            #52605c;
+     --color-muted-invert:     #9bb0a8;
+     --color-line:             #e1e6e4;
+     --color-line-invert:      #1a2421;
      --color-surface:          #ffffff;
-     --color-surface-alt:      #f5f8f6;
-     --color-surface-dark:     #0e1c19;
-     --color-surface-dark-alt:#14312b;
+     --color-surface-alt:      #f5f7f6;
+     --color-surface-dark:     #080c0a; /* Nền tối chuẩn Đen Deep Green */
+     --color-surface-dark-alt: #101714;
    
      /* Phông chữ */
      --font-display: "Be Vietnam Pro", system-ui, sans-serif;
@@ -151,10 +151,31 @@
    
      .form-input {
        @apply w-full rounded-card border border-line bg-surface px-4 py-2.5 text-sm text-ink 
-              placeholder:text-muted focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600;
+             placeholder:text-muted focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600;
      }
    
      .form-error {
        @apply mt-1 text-xs font-medium text-danger;
      }
    }
+
+/* ============================================================
+   BỔ SUNG FIX CÔNG TẮC PRICING (SWITCH TOGGLE)
+   ============================================================ */
+#pricing-toggle {
+  transition: background-color 0.25s ease;
+}
+
+#pricing-toggle #pricing-toggle-dot,
+#pricing-toggle span {
+  transition: transform 0.25s ease;
+}
+
+#pricing-toggle[aria-checked="true"] {
+  background-color: var(--color-brand-600) !important;
+}
+
+#pricing-toggle[aria-checked="true"] #pricing-toggle-dot,
+#pricing-toggle[aria-checked="true"] span {
+  transform: translateX(1.25rem) !important;
+}
